@@ -1,0 +1,53 @@
+{
+    "id": "steam-achievements",
+    "name": "Steam Achievements",
+    "version": "1.0.0",
+    "api": 1,
+    "description": "Muestra los logros del juego de Steam que estás jugando.",
+    "icon": "sports_esports",
+    "frame": true,
+    "cloneable": false,
+    "settings": {
+        "steamId": "",
+        "refreshSeconds": 30,
+        "maxShown": 5,
+        "language": "spanish"
+    },
+    "settingsInfo": {
+        "steamId": {
+            "label": "SteamID64",
+            "description": "Tu identificador numérico de 17 dígitos en Steam.",
+            "group": "Cuenta"
+        },
+        "language": {
+            "label": "Idioma",
+            "choices": [
+                { "value": "spanish", "label": "Español" },
+                { "value": "english", "label": "English" }
+            ],
+            "group": "Cuenta"
+        },
+        "refreshSeconds": {
+            "label": "Actualizar cada",
+            "min": 15,
+            "max": 300,
+            "step": 15,
+            "unit": "seg",
+            "group": "Actualización"
+        },
+        "maxShown": {
+            "label": "Logros visibles",
+            "min": 3,
+            "max": 10,
+            "step": 1,
+            "group": "Visualización"
+        }
+    },
+    "groups": ["Cuenta", "Actualización", "Visualización"],
+    "secrets": {
+        "apiKey": {
+            "env": "STEAM_API_KEY",
+            "file": "~/.config/steam-achievements/api_key"
+        }
+    }
+}
